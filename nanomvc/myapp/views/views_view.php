@@ -47,7 +47,10 @@
 }</code></pre>
 
 <p>
-If rendering fails, <code>fetch()</code> cleans its output buffer and lets the exception propagate.
+If the view leaves nested buffers open, <code>fetch()</code> collects their output before returning the result.
+It throws an exception if a nested buffer cannot be closed.
+On failure, <code>fetch()</code> discards output from the buffers it can close and propagates the exception.
+Cleanup only affects buffers opened during the call.
 </p>
 
 <h2>Assigning variables to the view</h2>
@@ -84,6 +87,8 @@ $data['body_text'] = 'Hello world.';
 $this->view->assign($data);</code></pre>
 
 <p>
+A named variable can have the value <code>null</code>.
+Bulk assignment also accepts objects, using the keys and values yielded by <code>foreach</code>.
 All variables assigned with <code>assign()</code> are internally stored by the view object and extracted for use in all subsequently rendered views.
 </p>
 
@@ -97,8 +102,9 @@ Variables passed directly to <code>display()</code> or <code>fetch()</code> over
 </p>
 
 <p>
-Do not pass a variable named <code>this</code>: PHP does not allow <code>$this</code> to be reassigned.
+Using <code>this</code> as a view variable name throws an <code>InvalidArgumentException</code>, even when its value is <code>null</code>.
 The view no longer receives a <code>$filename</code> variable automatically. If needed, pass it as view data.
+The same applies to <code>$view_name</code> and <code>$view_vars</code>.
 A variable named <code>$filepath</code> can also be passed as data; it does not change which view file is included.
 </p>
 
