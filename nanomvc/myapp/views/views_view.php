@@ -108,6 +108,20 @@ The same applies to <code>$view_name</code> and <code>$view_vars</code>.
 A variable named <code>$filepath</code> can also be passed as data; it does not change which view file is included.
 </p>
 
+<h2>Template Scope</h2>
+
+<p>
+Views are rendered in an isolated scope: inside a template <code>$this</code> is not available
+and the <code>NanoMVC_View</code> class scope is not accessible. A template sees only the variables
+passed to it (via <code>assign()</code> or the second argument of <code>display()</code>/<code>fetch()</code>)
+and the standard PHP scope.
+</p>
+
+<p>
+To render another view from inside a template, pass a helper as view data and use its
+<code>view()</code> method — see <a href="/doc/usefullibraries">Useful Libraries</a>.
+</p>
+
 <p><strong>Note:</strong> This example uses static text for simplicity. In real applications, content should come from models, config files, or libraries. Avoid embedding content directly in controllers or models to maintain proper MVC architecture.</p>
 
 <h2>Views in Nested Directories</h2>
