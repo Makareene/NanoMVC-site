@@ -108,7 +108,7 @@ The entry point loads <code>NanoMVCCore.php</code> before the file that defines 
 </p>
 
 <p>
-To customize the core, copy <code>sysfiles/&#8203;NanoMVC.php</code> to <code>myapp</code>, <code>myfiles</code>, or any other location.
+To customize the core, copy <code>sysfiles/NanoMVC.php</code> to <code>myapp</code>, <code>myfiles</code>, or any other location.
 In <code>htdocs/index.php</code>, change the second <code>require</code> to load your copy.
 Keep the class name <code>nmvc</code> and leave <code>new nmvc()</code> unchanged.
 See <a href="/doc/customcore">Customize Core</a> for an example.

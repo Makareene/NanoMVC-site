@@ -58,25 +58,25 @@ For example:
 </p>
 
 <pre><code>class Page_Controller extends NanoMVC_Controller {
-  public string $mode_tpl_from = &#8203;'/var/www/site/template';
-  public string $mode_tpl_to = &#8203;'/var/www/site/generate';
+  public string $mode_tpl_from = '/var/www/site/template';
+  public string $mode_tpl_to = '/var/www/site/generate';
   public string $mode_tpl_generation = 'yes';
   public NanoMVC_Library_Asset $asset;
 
   public function index(): void {
-    $this->load->library(&#8203;'Asset', 'asset');
-    $files = $this->asset->get(&#8203;'templ', 'css-top');
+    $this->load->library('Asset', 'asset');
+    $files = $this->asset->get('templ', 'css-top');
   }
 }</code></pre>
 
 <p>
 Choose paths appropriate for your application. With this example, relative CSS source files in the
-<code>templ</code> group are read from <code>/var/www/site/&#8203;template/templ/css/</code>.
+<code>templ</code> group are read from <code>/var/www/site/template/templ/css/</code>.
 </p>
 
 <h2>Generating an Asset</h2>
 
-<pre><code>$files = $this->asset->get(&#8203;'templ', 'css-top');</code></pre>
+<pre><code>$files = $this->asset->get('templ', 'css-top');</code></pre>
 
 <p>
 Depending on the configured generation mode, this method returns either:
@@ -104,7 +104,7 @@ The plugin supports three generation modes:
 </ul>
 
 <p>
-If <code>mode</code> is omitted, the group uses the controller's <code>mode_tpl_&#8203;generation</code> value.
+If <code>mode</code> is omitted, the group uses the controller's <code>mode_tpl_generation</code> value.
 With the examples above, <code>css-top</code> is rebuilt every time, while <code>js-top</code> is built only if <code>app.js</code> does not exist.
 </p>
 
@@ -176,9 +176,9 @@ If generation is enabled, the bundled asset is created automatically when requir
   <li><code>$key</code> – Asset group name.</li>
 </ul>
 
-<h3><code>get_mode(&#8203;string $template, &#8203;string $key): string</code></h3>
+<h3><code>get_mode(string $template, string $key): string</code></h3>
 
-<pre><code>$mode = $this->asset->get_mode(&#8203;'templ', 'css-top');</code></pre>
+<pre><code>$mode = $this->asset->get_mode('templ', 'css-top');</code></pre>
 
 <p>
 Returns the effective mode (<code>no</code>, <code>yes</code>, or <code>always</code>) for the specified template and asset group.

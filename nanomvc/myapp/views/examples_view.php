@@ -14,7 +14,7 @@ The project demonstrates how to create a content-driven website without a databa
 
 <p>
 GitHub Repository:
-<a href="https://github.com/&#8203;Makareene/&#8203;NanoMVC-blog" target="_blank" rel="noopener noreferrer">https://github.com/&#8203;Makareene/&#8203;NanoMVC-blog</a>
+<a href="https://github.com/Makareene/NanoMVC-blog" target="_blank" rel="noopener noreferrer">https://github.com/Makareene/NanoMVC-blog</a>
 </p>
 
 <h2>NanoMVC Site</h2>
@@ -26,7 +26,7 @@ This project demonstrates documentation generation, article navigation, metadata
 
 <p>
 GitHub Repository:
-<a href="https://github.com/&#8203;Makareene/&#8203;NanoMVC-site" target="_blank" rel="noopener noreferrer">https://github.com/&#8203;Makareene/&#8203;NanoMVC-site</a>
+<a href="https://github.com/Makareene/NanoMVC-site" target="_blank" rel="noopener noreferrer">https://github.com/Makareene/NanoMVC-site</a>
 </p>
 
 <h2>Why Explore These Projects?</h2>

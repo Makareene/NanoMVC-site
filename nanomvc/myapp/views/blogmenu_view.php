@@ -11,10 +11,10 @@ It allows controllers and methods to act as categories and articles without requ
 
 <h2>How to Use</h2>
 
-<pre><code>$this->load->library(&#8203;'BlogMenu', 'menu');
+<pre><code>$this->load->library('BlogMenu', 'menu');
 
-$categories = $this->menu->&#8203;get_categories();
-$articles = $this->menu->&#8203;get_articles();</code></pre>
+$categories = $this->menu->get_categories();
+$articles = $this->menu->get_articles();</code></pre>
 
 <h2>How to Define Metadata</h2>
 
@@ -67,7 +67,7 @@ These fields are prefixed with an underscore.
 
 <h2>Available Methods</h2>
 
-<h3><code>get_categories(&#8203;?string $controller = null, string $order = 'created desc')</code></h3>
+<h3><code>get_categories(?string $controller = null, string $order = 'created desc')</code></h3>
 
 <p>
 Scans controller files and returns an array of categories (controllers) with parsed metadata.
@@ -78,7 +78,7 @@ Scans controller files and returns an array of categories (controllers) with par
   <li><code>$order</code> – Sorting order by any metadata field (default: newest first)</li>
 </ul>
 
-<h3><code>get_articles(&#8203;?string $action = null, string $order = 'created desc', ?string $controller_name = null, ?string $act = null)</code></h3>
+<h3><code>get_articles(?string $action = null, string $order = 'created desc', ?string $controller_name = null, ?string $act = null)</code></h3>
 
 <p>
 Scans the methods of the current or another controller and returns all articles with their metadata.

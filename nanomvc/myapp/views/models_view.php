@@ -40,7 +40,7 @@ For example, the <code>Page_Model</code> class is typically stored in
 
     $this->view->assign('title', $title);
     $this->view->assign('body_text', $body_text);
-    $this->view->display(&#8203;'hello');
+    $this->view->display('hello');
   }
 }</code></pre>
 <p>
@@ -83,7 +83,7 @@ NanoMVC validates that the property exists before assigning the model instance.
   $this->db->in('my.column', ['any1', 'any2'], false); // add a WHERE IN clause with values quoted safely using PDO
   $this->db->orin('my.other_column', 'val1, val2', true); // add an OR IN clause with raw values — only use if you're sure inputs are safe
   $this->db->orderby('my.ordercolumn, j.ordercolumn desc'); // add ORDER BY clause to sort the results
-  $this->db->groupby(&#8203;'my.groupbycolumn'); // add GROUP BY clause to group the results
+  $this->db->groupby('my.groupbycolumn'); // add GROUP BY clause to group the results
   $this->db->limit(20, 0); // limit the result to 20 rows starting from offset 0
   $this->db->query(); // execute the assembled query
   while($row = $this->db->next()) $rows[] = $row;
@@ -117,7 +117,7 @@ the original exception is available through <code>getPrevious()</code>:
 </p>
 
 <pre><code>try {
-  $members = $this->db->query_all(&#8203;'select * from members');
+  $members = $this->db->query_all('select * from members');
 } catch (Exception $e) {
   $original = $e->getPrevious(); // PDOException, if one was wrapped
   throw $e;

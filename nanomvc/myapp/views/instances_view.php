@@ -28,7 +28,7 @@ It also works correctly during controller construction.
 For example:
 </p>
 
-<pre><code>$output = $controller->view->fetch(&#8203;'some', [
+<pre><code>$output = $controller->view->fetch('some', [
   'foo' => 'bar'
  ,'baz' => 'gaz'
 ]);</code></pre>
@@ -45,7 +45,7 @@ The shared view object can also be accessed directly from the main NanoMVC insta
 For example:
 </p>
 
-<pre><code>$output = $view->fetch(&#8203;'some', [
+<pre><code>$output = $view->fetch('some', [
   'foo' => 'bar'
  ,'baz' => 'gaz'
 ]);</code></pre>
@@ -66,7 +66,7 @@ In most cases, it is more convenient to use the <code>URI</code> library from a 
 To get the original <code>PATH_INFO</code> before NanoMVC routing:
 </p>
 
-<pre><code>$path = nmvc::instance()&#8203;->getOriginalPathInfo();</code></pre>
+<pre><code>$path = nmvc::instance()->getOriginalPathInfo();</code></pre>
 
 <p>
 This preserves the path supplied by the web server; if <code>PATH_INFO</code> is absent or empty, it returns <code>/</code>.
@@ -79,7 +79,7 @@ For the library equivalent, see <a href="/doc/usefullibraries">Useful Libraries<
 The main NanoMVC instance provides a cross-platform helper for checking whether a filesystem path is absolute:
 </p>
 
-<pre><code>$is_absolute = nmvc::instance()&#8203;->isAbsolutePath($path);</code></pre>
+<pre><code>$is_absolute = nmvc::instance()->isAbsolutePath($path);</code></pre>
 
 <p>
 The method supports Unix-style paths, Windows drive paths, and paths beginning with a backslash.
@@ -92,10 +92,10 @@ The main NanoMVC instance also exposes file discovery helpers.
 These methods return the resolved file path or <code>false</code> if the file was not found.
 </p>
 
-<pre><code>$config_file     = nmvc::instance()->findConfig(&#8203;'application');
-$controller_file = nmvc::instance()->findController(&#8203;'default');
-$model_file      = nmvc::instance()->findModel(&#8203;'Page');
-$view_file       = nmvc::instance()->findView(&#8203;'hello');</code></pre>
+<pre><code>$config_file     = nmvc::instance()->findConfig('application');
+$controller_file = nmvc::instance()->findController('default');
+$model_file      = nmvc::instance()->findModel('Page');
+$view_file       = nmvc::instance()->findView('hello');</code></pre>
 
 <p>
 There are also plural methods that return arrays of matching files:
@@ -110,8 +110,8 @@ $views       = nmvc::instance()->findViews();</code></pre>
 View lookups accept nested names using <code>/</code>, and <code>findViews()</code> accepts glob patterns:
 </p>
 
-<pre><code>$view = nmvc::instance()&#8203;->findView(&#8203;'admin/reports/list');
-$views = nmvc::instance()&#8203;->findViews(&#8203;'admin/*');</code></pre>
+<pre><code>$view = nmvc::instance()->findView('admin/reports/list');
+$views = nmvc::instance()->findViews('admin/*');</code></pre>
 
 <p>
 The default <code>findViews()</code> search covers only the root of each views directory; it does not search subdirectories recursively.

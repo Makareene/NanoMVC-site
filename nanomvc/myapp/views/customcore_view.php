@@ -34,7 +34,7 @@ If your existing entry point only loads <code>NanoMVC.php</code>, add the core <
 <h2>Customizing NanoMVC</h2>
 
 <p>
-Copy <code>sysfiles/&#8203;NanoMVC.php</code> to <code>myapp</code>, <code>myfiles</code>, or any other location.
+Copy <code>sysfiles/NanoMVC.php</code> to <code>myapp</code>, <code>myfiles</code>, or any other location.
 Edit the copy and replace the second <code>require</code> in <code>htdocs/index.php</code> with the path to your file.
 For example, if you put the copy directly in <code>myapp</code>:
 </p>
@@ -72,7 +72,7 @@ allows framework customization without modifying the core implementation.
 </p>
 
 <p>
-The standard <code>sysfiles/&#8203;NanoMVC.php</code> remains part of the framework and may change during updates.
+The standard <code>sysfiles/NanoMVC.php</code> remains part of the framework and may change during updates.
 Keep your customizations in your own copy.
 </p>
 

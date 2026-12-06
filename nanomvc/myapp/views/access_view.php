@@ -78,7 +78,7 @@ For example, start the session during application startup, before sending output
 
 <pre><code>session_start();</code></pre>
 
-<pre><code>$this->load->library(&#8203;'Access', 'access');
+<pre><code>$this->load->library('Access', 'access');
 </code></pre>
 
 <p>
@@ -287,7 +287,7 @@ If authentication succeeds, the session ID is regenerated and the user data is s
 An unknown or unactivated user and an incorrect password for an unlocked account produce the same login failure message.
 </p>
 
-<pre><code>$this->access->login(&#8203;$login, $password);
+<pre><code>$this->access->login($login, $password);
 </code></pre>
 
 <p>
@@ -324,8 +324,8 @@ A newly created user may be activated using a secret code.
 First validate the secret and prepare an unlock key in the current session:
 </p>
 
-<pre><code>$this->access->&#8203;check_activation(&#8203;$login, $secret);
-$unlock = $this->access->&#8203;prepare_unlock($login);
+<pre><code>$this->access->check_activation($login, $secret);
+$unlock = $this->access->prepare_unlock($login);
 </code></pre>
 
 <p>
@@ -333,7 +333,7 @@ Show the unlock key securely to the user so it can be saved for later.
 Then activate the account in the same session with the user's chosen password:
 </p>
 
-<pre><code>$this->access->activate(&#8203;$login, $secret, $password);
+<pre><code>$this->access->activate($login, $secret, $password);
 </code></pre>
 
 <p>
@@ -397,7 +397,7 @@ The unlock state is consumed after that attempt whether the password is correct 
 Authorization is performed by checking whether the current user has a specific permission for a controller and action.
 </p>
 
-<pre><code>$this->access->check($controller, $action, NanoMVC_Library_Access::&#8203;PERMISSION_READ);
+<pre><code>$this->access->check($controller, $action, NanoMVC_Library_Access::PERMISSION_READ);
 </code></pre>
 
 <p>
@@ -408,10 +408,10 @@ If access is denied, the method throws an exception.
 The available permission constants are:
 </p>
 
-<pre><code>NanoMVC_Library_Access::&#8203;PERMISSION_READ
-NanoMVC_Library_Access::&#8203;PERMISSION_WRITE
-NanoMVC_Library_Access::&#8203;PERMISSION_CREATE
-NanoMVC_Library_Access::&#8203;PERMISSION_DELETE
+<pre><code>NanoMVC_Library_Access::PERMISSION_READ
+NanoMVC_Library_Access::PERMISSION_WRITE
+NanoMVC_Library_Access::PERMISSION_CREATE
+NanoMVC_Library_Access::PERMISSION_DELETE
 </code></pre>
 
 <h2>Navigation Maps</h2>
@@ -422,7 +422,7 @@ This is useful for showing only menu items that the current user is allowed to a
 </p>
 
 <pre><code>$items = [
-  'user' =&gt; 'users,user_create,user_reset,&#8203;user_delete,generate',
+  'user' =&gt; 'users,user_create,user_reset,user_delete,generate',
   'role' =&gt; 'index,role_create'
 ];
 
@@ -441,7 +441,7 @@ The Access plugin provides methods for creating, updating, deleting, and listing
 
 <h3>Creating a User</h3>
 
-<pre><code>$this->access->create(&#8203;$login, $roles);
+<pre><code>$this->access->create($login, $roles);
 </code></pre>
 
 <p>
@@ -502,12 +502,12 @@ By default, this returns role names and the number of rules in each role.
 To load one role with full rules:
 </p>
 
-<pre><code>$role = $this->access->roles(&#8203;'admin', false);
+<pre><code>$role = $this->access->roles('admin', false);
 </code></pre>
 
 <h3>Creating a Role</h3>
 
-<pre><code>$this->access->role_create(&#8203;$role_name, $rules);
+<pre><code>$this->access->role_create($role_name, $rules);
 </code></pre>
 
 <p>
@@ -598,10 +598,10 @@ This prevents users from continuing to work with outdated permissions after thei
 The method returns one of the following constants:
 </p>
 
-<pre><code>NanoMVC_Library_Access::&#8203;SESSION_OK
-NanoMVC_Library_Access::&#8203;SESSION_NOT_LOGGED
-NanoMVC_Library_Access::&#8203;SESSION_USER_DELETED
-NanoMVC_Library_Access::&#8203;SESSION_USER_CHANGED
+<pre><code>NanoMVC_Library_Access::SESSION_OK
+NanoMVC_Library_Access::SESSION_NOT_LOGGED
+NanoMVC_Library_Access::SESSION_USER_DELETED
+NanoMVC_Library_Access::SESSION_USER_CHANGED
 </code></pre>
 
 <h2>Administration</h2>

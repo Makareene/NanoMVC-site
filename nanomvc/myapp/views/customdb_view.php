@@ -11,7 +11,7 @@ If you need additional functionality or different behavior, you can create your 
     Create a new file in:<br>
     <code>/myapp/plugins/nanomvc_mydb.php</code><br>
     or<br>
-    <code>/myfiles/plugins/&#8203;nanomvc_mydb.php</code>
+    <code>/myfiles/plugins/nanomvc_mydb.php</code>
   </li>
 
   <li>
@@ -33,7 +33,7 @@ If you need additional functionality or different behavior, you can create your 
     <strong>Update the database configuration</strong><br>
     Open:
     <br>
-    <code>/myapp/configs/&#8203;config_database.php</code>
+    <code>/myapp/configs/config_database.php</code>
     <br>
     and set your plugin as the database driver:
     <pre><code>return [

@@ -17,7 +17,7 @@ Load the library:
   public NanoMVC_Library_URI $uri;
 
   public function index(): void {
-    $this->load->library(&#8203;'URI', 'uri');
+    $this->load->library('URI', 'uri');
   }
 
 }</code></pre>
@@ -64,7 +64,7 @@ php/routing</code></pre>
     <br>
     Example:
     <pre><code>// /foo/123 is routed to /foo/index/123
-$this->uri->&#8203;original_uri(); // /foo/123
+$this->uri->original_uri(); // /foo/123
 $this->uri->uri();          // foo/index/123</code></pre>
   </li>
 
@@ -74,7 +74,7 @@ $this->uri->uri();          // foo/index/123</code></pre>
     Empty keys and values are preserved.
     <br>
     Example:
-    <pre><code>$result = $this->uri->parse_query_string(&#8203;'id=5&amp;sort=name');</code></pre>
+    <pre><code>$result = $this->uri->parse_query_string('id=5&amp;sort=name');</code></pre>
     Result:
     <pre><code>[
   ['key' => 'id',   'val' => '5']
@@ -83,7 +83,7 @@ $this->uri->uri();          // foo/index/123</code></pre>
   </li>
 </ul>
 
-<h2><code>NanoMVC_Library&#8203;_Helper</code></h2>
+<h2><code>NanoMVC_Library_Helper</code></h2>
 
 <p>
 Load the library:
@@ -94,7 +94,7 @@ Load the library:
   public NanoMVC_Library_Helper $dh;
 
   public function index(): void {
-    $this->load->library(&#8203;'Helper', 'dh');
+    $this->load->library('Helper', 'dh');
   }
 
 }</code></pre>
@@ -134,8 +134,8 @@ and validating data.
     If there is no match, execution continues.
     <br>
     Example:
-    <pre><code>$html = $this->view->fetch(&#8203;'article', $data);
-$this->dh->&#8203;etag(hash('sha256', $html));
+    <pre><code>$html = $this->view->fetch('article', $data);
+$this->dh->etag(hash('sha256', $html));
 echo $html;</code></pre>
   </li>
 
@@ -145,7 +145,7 @@ echo $html;</code></pre>
     <code>ENT_QUOTES | ENT_SUBSTITUTE</code>.
     <br>
     Example:
-    <pre><code>&lt;h1&gt;&lt;?=$this->dh->&#8203;esc_html($title)?&gt;&lt;/h1&gt;</code></pre>
+    <pre><code>&lt;h1&gt;&lt;?=$this->dh->esc_html($title)?&gt;&lt;/h1&gt;</code></pre>
   </li>
 
   <li>
@@ -175,7 +175,7 @@ $dh->view('pagination', $vars); // then inside the page view</code></pre>
     <code>.</code> and <code>..</code>.
     <br>
     Example:
-    <pre><code>$this->dh->public_path(&#8203;'/asd//dsa///..&#8203;/../realconfig.html');
+    <pre><code>$this->dh->public_path('/asd//dsa///../../realconfig.html');
 
 // Result:
 /asd/dsa/realconfig.html</code></pre>
