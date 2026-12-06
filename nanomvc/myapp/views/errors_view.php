@@ -95,7 +95,23 @@ The <code>notfound</code> entry applies to both HTTP 404 and HTTP 410.
 
 <p>
 If the selected view fails, the handler discards its partial output and prints a minimal error response directly.
-When error details are enabled, the HTML response includes the original message, file and line, and the reason the view failed.
+When error details are enabled, the HTML response includes the original message, file and line, the previous-exception chain and stack trace, and the reason the view failed.
+</p>
+
+<h2>Error Diagnostics</h2>
+
+<p>
+The label above the error shows its kind: <code>HTTP error:</code> for known HTTP status codes and <code>PHP error:</code> for PHP errors.
+</p>
+
+<p>
+When <code>display_errors=1</code> and the error matches the current <code>error_reporting</code> level (a known HTTP status code, code <code>0</code>, or a PHP error level), the HTML error views additionally show diagnostics: the exception class and code, message, file and line.
+</p>
+
+<p>
+If the exception was wrapped (for example by the view renderer or a plugin), the full chain of previous exceptions is collected via <code>getPrevious()</code> and shown as an <strong>Exception chain</strong> list, together with the stack <strong>Trace</strong>.
+Both are rendered as collapsible <code>&lt;details&gt;</code> blocks, and long strings (over 200 characters) are truncated with an expand-on-click control.
+The same shared partial <code>error_diag&#8203;_view.php</code> renders the diagnostics, so custom error views can include it as well.
 </p>
 
 <h2>JSON Error Responses</h2>
@@ -105,6 +121,11 @@ If the GET parameter <code>is_ajax_json</code> is present in the request,
 NanoMVC automatically returns errors using <code>json_view.php</code>
 and sends the appropriate JSON content type header.
 If the JSON view fails, the handler returns the same error fields directly.
+</p>
+
+<p>
+The response always contains <code>err_type</code> (<code>HTTP</code> or <code>PHP</code>), <code>err_code</code> and <code>err_name</code>.
+When diagnostics are enabled (see above), it also includes <code>err_class</code>, <code>err_msg</code>, <code>err_file</code>, <code>err_line</code>, plus <code>err_prev</code> (the chain of previous exceptions) and <code>err_trace</code> (the stack trace).
 </p>
 
 <p>
