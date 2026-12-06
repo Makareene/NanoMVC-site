@@ -83,7 +83,7 @@ First, autoload the external class:
 Then create a NanoMVC library wrapper inside your plugins folder:
 </p>
 
-<pre><code>// File: /myapp/plugins/nanomvc_&#8203;library_someproject.php
+<pre><code>// File: /myapp/plugins/nanomvc_library_someproject.php
 
 class NanoMVC_Library_SomeProject extends SomeOriginalClass {
 
@@ -105,7 +105,7 @@ Now you can use this wrapper as a regular NanoMVC library:
     // Use methods inherited from SomeOriginalClass
     $result = $this->someproject->someMethod();
 
-    $this->view->display(&#8203;'hello', ['result' => $result]);
+    $this->view->display('hello', ['result' => $result]);
   }
 
 }</code></pre>

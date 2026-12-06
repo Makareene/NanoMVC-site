@@ -58,9 +58,9 @@ Cleanup only affects buffers opened during the call.
 <pre><code>class Hello_Controller extends NanoMVC_Controller {
 
   public function index(): void {
-    $this->view->assign(&#8203;'title', 'Hello');
-    $this->view->assign(&#8203;'body_text', 'Hello World.');
-    $this->view->display(&#8203;'hello');
+    $this->view->assign('title', 'Hello');
+    $this->view->assign('body_text', 'Hello World.');
+    $this->view->display('hello');
   }
 
 }</code></pre>
@@ -95,7 +95,7 @@ All variables assigned with <code>assign()</code> are internally stored by the v
 <p>If you want variables to apply only to a specific view, pass them as a second parameter to <code>display()</code>:</p>
 <pre><code>$data['title'] = 'Hello';
 $data['body_text'] = 'Hello world.';
-$this->view->display(&#8203;'hello', $data);</code></pre>
+$this->view->display('hello', $data);</code></pre>
 
 <p>
 Variables passed directly to <code>display()</code> or <code>fetch()</code> override variables previously assigned using <code>assign()</code>.
@@ -139,8 +139,8 @@ Views may be organized into subdirectories:
 Use the path relative to the views directory, with <code>/</code> as the separator:
 </p>
 
-<pre><code>$this->view->display(&#8203;'admin/reports/list');
-$html = $this->view->fetch(&#8203;'admin/reports/list');</code></pre>
+<pre><code>$this->view->display('admin/reports/list');
+$html = $this->view->fetch('admin/reports/list');</code></pre>
 
 <p>
 Do not include <code>_view</code> or <code>.php</code> in the name.
@@ -169,7 +169,7 @@ NanoMVC automatically locates view files using its view discovery system.
 When calling:
 </p>
 
-<pre><code>$this->view->display(&#8203;'hello');</code></pre>
+<pre><code>$this->view->display('hello');</code></pre>
 
 <p>
 NanoMVC searches the configured view locations and automatically resolves the correct file. Neither the <code>.php</code> extension nor the <code>_view</code> suffix should be specified when calling <code>display()</code> or <code>fetch()</code>.

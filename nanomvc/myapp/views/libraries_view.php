@@ -44,7 +44,7 @@ The class name must match the filename suffix and start with
     $this->load->library('Demo', 'mydemo');
 
     $this->view->assign('output', $this->mydemo->test());
-    $this->view->display(&#8203;'hello');
+    $this->view->display('hello');
   }
 
 }</code></pre>

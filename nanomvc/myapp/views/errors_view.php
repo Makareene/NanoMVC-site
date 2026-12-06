@@ -11,7 +11,7 @@ This gives you the flexibility to log, display, or process errors in a way that 
   <li>
     <strong>Create a new plugin file</strong><br>
     Add a new file to:<br>
-    <code>/myapp/plugins/&#8203;my_errorhandler.php</code>
+    <code>/myapp/plugins/my_errorhandler.php</code>
   </li>
 
   <li>
@@ -28,7 +28,7 @@ This gives you the flexibility to log, display, or process errors in a way that 
   <li>
     <strong>Update application config</strong><br>
     Open:<br>
-    <code>/myapp/configs/&#8203;config_application.php</code><br>
+    <code>/myapp/configs/config_application.php</code><br>
     and specify your custom handler:
 
 <pre><code>return [
@@ -78,7 +78,7 @@ Your customized version will automatically take precedence over the system versi
 </p>
 
 <p>
-Use <code>error_views</code> in <code>config_&#8203;application.php</code> to select HTML error views by name.
+Use <code>error_views</code> in <code>config_application.php</code> to select HTML error views by name.
 </p>
 
 <pre><code>return [
@@ -88,7 +88,7 @@ Use <code>error_views</code> in <code>config_&#8203;application.php</code> to se
 ];</code></pre>
 
 <p>
-These names resolve to <code>errors/general_&#8203;view.php</code> and <code>errors/missing_&#8203;view.php</code>
+These names resolve to <code>errors/general_view.php</code> and <code>errors/missing_view.php</code>
 in the usual view directories. Each entry is optional and falls back to its default when omitted.
 The <code>notfound</code> entry applies to both HTTP 404 and HTTP 410.
 </p>
@@ -111,7 +111,7 @@ When <code>display_errors=1</code> and the error matches the current <code>error
 <p>
 If the exception was wrapped (for example by the view renderer or a plugin), the full chain of previous exceptions is collected via <code>getPrevious()</code> and shown as an <strong>Exception chain</strong> list, together with the stack <strong>Trace</strong>.
 Both are rendered as collapsible <code>&lt;details&gt;</code> blocks, and long strings (over 200 characters) are truncated with an expand-on-click control.
-The same shared partial <code>error_diag&#8203;_view.php</code> renders the diagnostics, so custom error views can include it as well.
+The same shared partial <code>error_diag_view.php</code> renders the diagnostics, so custom error views can include it as well.
 </p>
 
 <h2>JSON Error Responses</h2>

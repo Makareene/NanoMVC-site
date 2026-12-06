@@ -30,7 +30,7 @@ Keeping third-party projects outside NanoMVC allows them to remain independent a
 Add the Smarty class file to the NanoMVC autoload configuration:
 </p>
 
-<pre><code>// File: /myapp/configs/&#8203;config_application.php
+<pre><code>// File: /myapp/configs/config_application.php
 
 return [
 
@@ -51,7 +51,7 @@ NanoMVC will automatically include the file during startup.
 Create a NanoMVC library that extends the original Smarty class:
 </p>
 
-<pre><code>// File: /myapp/plugins/nanomvc&#8203;_library_smarty_wrapper.php
+<pre><code>// File: /myapp/plugins/nanomvc_library_smarty_wrapper.php
 
 define('SMARTY_SPL_AUTOLOAD', true);
 
@@ -60,10 +60,10 @@ class NanoMVC_Library_Smarty_Wrapper extends Smarty {
   public function __construct() {
     parent::__construct();
 
-    $this->setTemplateDir(&#8203;'/var/smarty/templates/');
-    $this->setCompileDir(&#8203;'/var/smarty/templates_c/');
-    $this->setConfigDir(&#8203;'/var/smarty/configs/');
-    $this->setCacheDir(&#8203;'/var/smarty/cache/');
+    $this->setTemplateDir('/var/smarty/templates/');
+    $this->setCompileDir('/var/smarty/templates_c/');
+    $this->setConfigDir('/var/smarty/configs/');
+    $this->setCacheDir('/var/smarty/cache/');
   }
 
 }</code></pre>
@@ -83,10 +83,10 @@ Load the wrapper like any other NanoMVC library:
   public NanoMVC_Library_Smarty_Wrapper $smarty;
 
   public function index(): void {
-    $this->load->library(&#8203;'Smarty_Wrapper', 'smarty');
+    $this->load->library('Smarty_Wrapper', 'smarty');
 
     $this->smarty->assign('foo', 'bar');
-    $this->smarty->display(&#8203;'hello.tpl');
+    $this->smarty->display('hello.tpl');
   }
 
 }</code></pre>

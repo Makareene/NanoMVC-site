@@ -82,7 +82,7 @@ After saving, open <code>http://localhost/</code> in your browser. If you don’
 
 <h2>Database Settings</h2>
 <p>If your application uses a database, edit:</p>
-<pre><code>/nanomvc/myapp/configs/&#8203;config_database.php</code></pre>
+<pre><code>/nanomvc/myapp/configs/config_database.php</code></pre>
 
 <p>
 Configuration files in NanoMVC return arrays. The database configuration file contains one or more named connection definitions.
